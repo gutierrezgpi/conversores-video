@@ -1,6 +1,6 @@
 # 🎬 Scripts de Conversão FFmpeg (Gameplay, YouTube, TV e Dispositivos Móveis)
 
-É possível baixar o executavel do ffmpeg no site oficial: [FFmpeg](https://www.ffmpeg.org/)
+É possível baixar o executavel do ffmpeg no site oficial: [FFmpeg](https://www.ffmpeg.org/) ou [aqui](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip)
 
 ----------------------------------------------------------------
 
@@ -128,3 +128,14 @@ SET DESTINO=saida.mp4
 ```
 
 Onde salvar o arquivo final
+
+----------------------------------------------------------------
+
+-i "Converter\O que.mp4" ^
+-ss 00:00:09 -t 00:00:09 ^
+
+-i "Converter\Porque.mp4" ^
+-ss 00:00:18 -t 00:02:06 ^
+
+-i "Converter\Como.mp4" ^
+-ss 00:00:07 -t 00:05:43 ^
