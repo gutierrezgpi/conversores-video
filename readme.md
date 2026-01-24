@@ -4,16 +4,7 @@
 
 ----------------------------------------------------------------
 
-Se tudo for configurado corretamente, o ffmpeg mostra o seguinte:
-```cmd
-frame=  323 fps= 18 q=26.0 size=    8448KiB time=00:00:05.37 bitrate=12882.7kbits/s speed=0.297x elapsed=0:00:18.07
-```
-
-Para parar a conversão, basta apertar a tecla `q`, onde interrompe o processo e salva até o momento onde foi convertido.
-
-----------------------------------------------------------------
-
-## 📂 Estrutura das Pastass
+## 📂 Estrutura das Pastas
 Para o script funcionar, a pasta do ffmpeg deve estar junto com o arquivo `.bat`, assim:
 
 ```batch
@@ -24,6 +15,16 @@ Para o script funcionar, a pasta do ffmpeg deve estar junto com o arquivo `.bat`
 ├── converter.bat
 └── entrada.mp4
 ```
+
+----------------------------------------------------------------
+
+Se tudo for configurado corretamente, o ffmpeg mostra o seguinte:
+```cmd
+frame=  323 fps= 18 q=26.0 size=    8448KiB time=00:00:05.37 bitrate=12882.7kbits/s speed=0.297x elapsed=0:00:18.07
+```
+
+Para parar a conversão, basta apertar a tecla `q`, onde interrompe o processo e salva até o momento onde foi convertido.
+
 ----------------------------------------------------------------
 
 ## Por que 1440p para o YouTube?
