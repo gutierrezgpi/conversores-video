@@ -1,4 +1,5 @@
-# 🎬 Scripts de Conversão FFmpeg (Gameplay, YouTube, TV e Dispositivos Móveis)
+# 🎬 Scripts de Conversão FFmpeg
+Gameplay, YouTube, TV e Dispositivos Móveis
 
 É possível baixar o executavel do ffmpeg no site oficial: [FFmpeg](https://www.ffmpeg.org/) ou [aqui](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip)
 
