@@ -1,142 +1,103 @@
-# 🎬 Scripts de Conversão FFmpeg
-Gameplay, YouTube, TV e Dispositivos Móveis
+# 🎬 Conversores de vídeo (FFmpeg)
 
-É possível baixar o executavel do ffmpeg no site oficial: [FFmpeg](https://www.ffmpeg.org/) ou [aqui](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip)
+Scripts para Windows que convertem gravações de gameplay para o YouTube com qualidade alta, sem programa de edição: dois cliques e o FFmpeg faz o resto. Cada parâmetro está explicado abaixo, para você ajustar ao seu caso.
 
-----------------------------------------------------------------
+| Script | O que faz |
+| --- | --- |
+| `converter_para_youtube.cmd` | Converte o vídeo inteiro para 1440p |
+| `cortar_e_converter_para_youtube.cmd` | Corta um trecho (início e duração) e converte para 1440p |
 
-## 📂 Estrutura das Pastas
-Para o script funcionar, a pasta do ffmpeg deve estar junto com o arquivo `.bat`, assim:
+## Por que 1440p para o YouTube?
 
-```batch
+- O YouTube passa a usar o codec **VP9** no vídeo enviado.
+- A qualidade final fica melhor depois da recompressão do YouTube.
+- Menos blocos e faixas de cor em cenas escuras ou com muito movimento.
+
+## Preparação
+
+1. Baixe o FFmpeg no [site oficial](https://www.ffmpeg.org/) ou o [pacote "essentials" para Windows](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip).
+2. Monte a pasta assim:
+
+```text
 📁 Sua_Pasta_Do_Video
 ├── 📁 ffmpeg
 │   └── 📁 bin
 │       └── ffmpeg.exe
-├── converter.bat
+├── converter_para_youtube.cmd
 └── entrada.mp4
 ```
 
-----------------------------------------------------------------
+3. Dê dois cliques no `.cmd`. O resultado sai como `saida.mp4`.
 
-Se tudo for configurado corretamente, o ffmpeg mostra o seguinte:
-```cmd
+Se estiver tudo certo, o FFmpeg mostra o progresso assim:
+
+```text
 frame=  323 fps= 18 q=26.0 size=    8448KiB time=00:00:05.37 bitrate=12882.7kbits/s speed=0.297x elapsed=0:00:18.07
 ```
 
-Para parar a conversão, basta apertar a tecla `q`, onde interrompe o processo e salva até o momento onde foi convertido.
+Para parar, aperte `q`: o FFmpeg interrompe e salva o que já converteu.
 
-----------------------------------------------------------------
-
-## Por que 1440p para o YouTube?
-- Força o YouTube a usar **VP9**
-- Melhor qualidade final após recompressão
-- Menos macroblocos e banding
-
-----------------------------------------------------------------
-
-## Sobre os comandos
-
-```batch
-"ffmpeg\bin\ffmpeg.exe" ^
-```
-
-Onde fica o executavel do ffmpeg
-
-----------------------------------------------------------------
+## Os parâmetros, um a um
 
 ```batch
 SET ORIGEM=entrada.mp4
-
--i "%ORIGEM%" ^
+SET DESTINO=saida.mp4
 ```
 
-Qual o arquivo de entrada
-
-----------------------------------------------------------------
+Arquivo de entrada e arquivo final.
 
 ```batch
 SET INICIO=00:00:00
-SET DURACAO=00:01:30
-
--ss %INICIO% -t %DURACAO% ^
+SET DURACAO=00:00:30
+-ss %INICIO% -t %DURACAO%
 ```
 
-Onde iniciar e quantos segundos de duração
-
-----------------------------------------------------------------
+Só no script de corte: onde começa o trecho e quanto tempo ele dura.
 
 ```batch
--vf "scale=2560:1440:flags=lanczos" ^
+-vf "scale=2560:1440:flags=lanczos"
 ```
 
-Redimensionar para 1440p e usar o filtro Lanczos para melhorar a qualidade
-
-O Lanczos é um cálculo matemático que mantém as bordas nítidas, ideal para jogos com texto e HUD.
-
-----------------------------------------------------------------
+Redimensiona para 1440p com o filtro Lanczos, que mantém as bordas nítidas. Bom para jogos com texto e HUD.
 
 ```batch
--c:v libx264 ^
+-c:v libx264
 ```
 
-Usar o codec H.264
-
-----------------------------------------------------------------
+Codec H.264.
 
 ```batch
--preset slow -crf 18 ^
+-preset slow -crf 18
 ```
 
-Qualidade e velocidade
+Equilíbrio entre velocidade e qualidade.
 
-|Preset   |Velocidade|Qualidade  |
-|---------|----------|-----------|
-|ultrafast|🚀🚀🚀   |❌        |
-|medium   |⚖️        |👍        |
-|slow     |🐢        |⭐⭐⭐   |
-|veryslow |🐌        |⭐⭐⭐⭐|
+| Preset | Velocidade | Qualidade |
+| --- | --- | --- |
+| ultrafast | 🚀🚀🚀 | ❌ |
+| medium | ⚖️ | 👍 |
+| slow | 🐢 | ⭐⭐⭐ |
+| veryslow | 🐌 | ⭐⭐⭐⭐ |
 
-|CRF  |Qualidade      |
-|-----|---------------|
-|14–16|Quase lossless |
-|18|🔥 Ideal YouTube  |
-|20–23|Bom / leve     |
-|28+|Visivelmente ruim|
-
-----------------------------------------------------------------
+| CRF | Qualidade |
+| --- | --- |
+| 14–16 | Quase sem perda |
+| 18 | 🔥 Ideal para o YouTube |
+| 20–23 | Boa, arquivo menor |
+| 28+ | Perda visível |
 
 ```batch
--profile:v high -level 4.2 -pix_fmt yuv420p ^
+-profile:v high -level 4.2 -pix_fmt yuv420p
 ```
 
-Valores padrão para a maioria dos dispositivos
-
-----------------------------------------------------------------
+Valores compatíveis com a maioria dos dispositivos.
 
 ```batch
--c:a copy ^
+-c:a copy
 ```
 
-Manter o áudio original
+Mantém o áudio original, sem reconverter.
 
-----------------------------------------------------------------
+## Licença
 
-```batch
-SET DESTINO=saida.mp4
-
-"%DESTINO%"
-```
-
-Onde salvar o arquivo final
-
-----------------------------------------------------------------
-
--i "Converter\O que.mp4" ^
--ss 00:00:09 -t 00:00:09 ^
-
--i "Converter\Porque.mp4" ^
--ss 00:00:18 -t 00:02:06 ^
-
--i "Converter\Como.mp4" ^
--ss 00:00:07 -t 00:05:43 ^
+MIT
